@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ایک قدم نیکی کی طرف</title>
+<meta name="description" content="درودِ پاک کمیونٹی پلیٹ فارم — روزانہ درودِ پاک درج کریں اور اپنا ریکارڈ دیکھیں">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#065f46">
+<link rel="icon" href="/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🌙 ایک قدم نیکی کی طرف</div>
+  <nav id="mainNav">
+    <button data-nav="home" class="nav-btn active">ہوم</button>
+    <button data-nav="submit" class="nav-btn">درودِ پاک درج کریں</button>
+    <button data-nav="dashboard" class="nav-btn">میرا ریکارڈ</button>
+    <button data-nav="gallery" class="nav-btn">اسلامی گیلری</button>
+    <button data-nav="naat" class="nav-btn">نعت شریف</button>
+    <button data-nav="hadith" class="nav-btn">آج کی حدیث</button>
+    <button data-nav="auth" class="nav-btn" id="authNavBtn">لاگ اِن</button>
+  </nav>
+</header>
+
+<main id="view-home" class="view">
+  <!-- slim date line -->
+  <div class="dateline" id="dateline">…</div>
+
+  <!-- Bismillah plate -->
+  <div class="bismillah-plate">
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  </div>
+
+  <!-- Hero: Gumbad-e-Khazra illustration (inline SVG, no external image) -->
+  <section class="hero">
+    <svg class="hero-art" viewBox="0 0 800 260" role="img" aria-label="گنبدِ خضرا، مدینہ منورہ">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0b3d2e"/><stop offset="1" stop-color="#0e5c43"/>
+        </linearGradient>
+        <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="260" fill="url(#sky)"/>
+      <circle cx="690" cy="45" r="20" fill="#f5d67b"/>
+      <path d="M690 18 a27 27 0 1 0 0 54 a21 21 0 1 1 0 -54" fill="#fdf6d8"/>
+      <g fill="#d4af37" opacity="0.85">
+        <circle cx="90" cy="40" r="2.4"/><circle cx="180" cy="70" r="1.8"/><circle cx="300" cy="30" r="2.2"/>
+        <circle cx="520" cy="55" r="1.8"/><circle cx="610" cy="95" r="2.2"/><circle cx="60" cy="110" r="1.6"/>
+      </g>
+      <!-- minaret -->
+      <rect x="150" y="70" width="16" height="150" fill="#e8e3d3"/>
+      <rect x="140" y="105" width="36" height="10" rx="4" fill="#d4af37"/>
+      <path d="M158 38 L172 74 L144 74 Z" fill="#047857"/>
+      <rect x="630" y="85" width="13" height="135" fill="#e8e3d3"/>
+      <path d="M636 58 L648 88 L624 88 Z" fill="#047857"/>
+      <!-- green dome -->
+      <path d="M400 62 C 330 100 315 140 315 168 L 485 168 C 485 140 470 100 400 62 Z" fill="url(#dome)"/>
+      <rect x="396" y="34" width="8" height="30" fill="#d4af37"/>
+      <circle cx="400" cy="30" r="7" fill="#d4af37"/>
+      <rect x="290" y="168" width="220" height="52" fill="#f3efe2"/>
+      <g fill="#0b3d2e">
+        <path d="M315 220 v-26 a10 10 0 0 1 20 0 v26 Z"/><path d="M355 220 v-26 a10 10 0 0 1 20 0 v26 Z"/>
+        <path d="M395 220 v-26 a10 10 0 0 1 20 0 v26 Z"/><path d="M435 220 v-26 a10 10 0 0 1 20 0 v26 Z"/>
+        <path d="M470 220 v-26 a10 10 0 0 1 20 0 v26 Z"/>
+      </g>
+      <rect x="0" y="220" width="800" height="40" fill="#083326"/>
+    </svg>
+    <h1 class="hero-title">ایک قدم نیکی کی طرف</h1>
+    <p class="hero-sub">محبتِ رسول ﷺ، کثرتِ درودِ پاک اور خدمتِ دین</p>
+    <button class="btn btn-gold btn-big" data-nav="submit">درودِ پاک درج کریں</button>
+  </section>
+
+  <!-- Durood counter / community quick stats strip -->
+  <section class="card durood-strip">
+    <h2>آج کا کُل درودِ پاک</h2>
+    <div class="big-count" id="stripToday">0</div>
+    <button class="btn btn-green btn-big" data-nav="submit">آج کا درود درج کریں</button>
+  </section>
+
+  <!-- Prayer times -->
+  <section class="card" id="prayerCard">
+    <h2>🕌 نماز کے اوقات — میرپور، آزاد کشمیر</h2>
+    <div class="countdown" id="countdown">…</div>
+    <div class="prayer-grid" id="prayerGrid"></div>
+  </section>
+
+  <!-- Community statistics -->
+  <section class="card">
+    <h2>کُل درودِ شریف — اجتماعی اعداد</h2>
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num" id="statToday">0</div><div class="stat-label">آج کا کُل درودِ پاک</div></div>
+      <div class="stat"><div class="stat-num" id="statMonth">0</div><div class="stat-label">اس مہینے کا کُل درودِ پاک</div></div>
+      <div class="stat"><div class="stat-num" id="statTotal">0</div><div class="stat-label">اب تک کا مجموعی درودِ پاک</div></div>
+      <div class="stat"><div class="stat-num" id="statMembers">0</div><div class="stat-label">کُل رجسٹرڈ ممبرز</div></div>
+    </div>
+  </section>
+
+  <!-- Special days -->
+  <section id="specialWrap"></section>
+
+  <!-- Announcements -->
+  <section id="announceWrap"></section>
+
+  <!-- Hadith of the day -->
+  <section class="card hadith-card" id="homeHadith">
+    <h2>📖 آج کی حدیث مبارکہ</h2>
+    <div id="homeHadithBody">…</div>
+    <button class="btn btn-soft" data-nav="hadith">مزید دیکھیں</button>
+  </section>
+
+  <!-- Leaderboard -->
+  <section class="card" id="leaderWrap" hidden>
+    <h2>🏆 اس مہینے کی درجہ بندی</h2>
+    <ol class="leader" id="leaderList"></ol>
+  </section>
+
+  <!-- Gallery preview -->
+  <section class="card">
+    <h2>🎬 اسلامی بیانات و نعت شریف</h2>
+    <div class="media-grid" id="homeMedia"></div>
+    <div class="row-btns">
+      <button class="btn btn-soft" data-nav="gallery">تمام بیانات دیکھیں</button>
+      <button class="btn btn-soft" data-nav="naat">نعت شریف سنیں</button>
+    </div>
+  </section>
+
+  <!-- Markaz (small, bottom) -->
+  <section class="card markaz" id="markazCard">
+    <h3 id="markazName">عِلّیین مرکزِ علم، سیکٹر C-1</h3>
+    <p id="markazIntro"></p>
+    <p id="markazTimings"></p>
+    <p id="markazHoliday"></p>
+  </section>
+
+  <p class="admin-setup-link" id="adminSetupWrap" hidden><a href="#" data-nav="adminsetup">منتظم کا پہلا کھاتہ بنائیں</a></p>
+  <footer class="foot">ایک قدم نیکی کی طرف — درودِ پاک کمیونٹی</footer>
+</main>
+
+<!-- SUBMIT -->
+<main id="view-submit" class="view" hidden>
+  <section class="card submit-card">
+    <h2>آج آپ نے کتنی مرتبہ درودِ پاک پڑھا؟</h2>
+    <p class="who" id="submitWho"></p>
+    <p class="today-line" id="submitDate"></p>
+    <label class="big-label" for="duroodCount">تعداد لکھیں</label>
+    <input id="duroodCount" type="number" inputmode="numeric" min="1" placeholder="مثلاً 100">
+    <button class="btn btn-gold btn-big" id="submitBtn">درودِ پاک جمع کروائیں</button>
+    <div class="msg" id="submitMsg"></div>
+    <div class="confirm-box" id="confirmBox" hidden>
+      <p id="confirmText"></p>
+      <div class="row-btns">
+        <button class="btn btn-green" id="confirmYes">جی، یہی نئی تعداد رکھیں</button>
+        <button class="btn btn-soft" id="confirmNo">نہیں، پرانی رہنے دیں</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- DASHBOARD -->
+<main id="view-dashboard" class="view" hidden>
+  <section class="card">
+    <h2>میرا درودِ پاک ریکارڈ</h2>
+    <p class="who" id="dashName"></p>
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num" id="myToday">0</div><div class="stat-label">آج کا میرا درودِ پاک</div></div>
+      <div class="stat"><div class="stat-num" id="myWeek">0</div><div class="stat-label">اس ہفتے کا میرا درود</div></div>
+      <div class="stat"><div class="stat-num" id="myMonth">0</div><div class="stat-label">اس مہینے کا میرا کُل درود</div></div>
+      <div class="stat"><div class="stat-num" id="myTotal">0</div><div class="stat-label">اب تک میرا مجموعی درود</div></div>
+    </div>
+    <button class="btn btn-green btn-big" data-nav="submit">آج کا درود درج کریں</button>
+  </section>
+  <section class="card">
+    <h3>میری پچھلی انٹریز</h3>
+    <div id="myEntries" class="list"></div>
+  </section>
+  <section class="card">
+    <h3>میرا ماہانہ ریکارڈ</h3>
+    <div id="myMonthly" class="list"></div>
+  </section>
+  <section class="card">
+    <h3>اجتماعی کُل (سب ممبرز)</h3>
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num" id="comToday">0</div><div class="stat-label">آج کا کُل</div></div>
+      <div class="stat"><div class="stat-num" id="comMonth">0</div><div class="stat-label">اس مہینے کا کُل</div></div>
+      <div class="stat"><div class="stat-num" id="comTotal">0</div><div class="stat-label">مجموعی کُل</div></div>
+    </div>
+  </section>
+</main>
+
+<!-- GALLERY -->
+<main id="view-gallery" class="view" hidden>
+  <section class="card">
+    <h2>اسلامی بیانات و اصلاحی ویڈیوز</h2>
+    <p class="note">ہر کارڈ پر کلک کرنے سے اصل یوٹیوب چینل کھلے گا۔</p>
+    <div class="media-grid" id="galleryGrid"></div>
+  </section>
+</main>
+
+<!-- NAAT -->
+<main id="view-naat" class="view" hidden>
+  <section class="card">
+    <h2>نعت شریف</h2>
+    <p class="note">ہر کارڈ پر کلک کرنے سے اصل یوٹیوب چینل کھلے گا۔</p>
+    <div class="media-grid" id="naatGrid"></div>
+  </section>
+</main>
+
+<!-- HADITH -->
+<main id="view-hadith" class="view" hidden>
+  <section class="card hadith-card">
+    <h2>آج کی حدیث مبارکہ</h2>
+    <div id="hadithBody">…</div>
+  </section>
+</main>
+
+<!-- AUTH -->
+<main id="view-auth" class="view" hidden>
+  <section class="card auth-card" id="loginCard">
+    <h2>لاگ اِن کریں</h2>
+    <label>موبائل نمبر</label>
+    <input id="loginMobile" type="tel" inputmode="numeric" placeholder="03xxxxxxxxx">
+    <label>پاس ورڈ</label>
+    <input id="loginPass" type="password" placeholder="پاس ورڈ">
+    <button class="btn btn-green btn-big" id="loginBtn">لاگ اِن</button>
+    <div class="msg" id="loginMsg"></div>
+    <p class="switch-line">کھاتہ نہیں ہے؟ <a href="#" id="showRegister">رجسٹر کریں</a></p>
+  </section>
+  <section class="card auth-card" id="registerCard" hidden>
+    <h2>نیا کھاتہ بنائیں</h2>
+    <label>مکمل نام</label>
+    <input id="regName" type="text" placeholder="اپنا مکمل نام لکھیں">
+    <label>موبائل نمبر</label>
+    <input id="regMobile" type="tel" inputmode="numeric" placeholder="03xxxxxxxxx">
+    <label>پاس ورڈ (کم از کم 6 حروف)</label>
+    <input id="regPass" type="password" placeholder="پاس ورڈ رکھیں">
+    <button class="btn btn-gold btn-big" id="registerBtn">رجسٹر کریں</button>
+    <div class="msg" id="regMsg"></div>
+    <p class="note">رجسٹر ہوتے ہی کھاتہ فعال ہو جاتا ہے — منظوری کا انتظار نہیں۔</p>
+    <p class="switch-line">پہلے سے کھاتہ ہے؟ <a href="#" id="showLogin">لاگ اِن کریں</a></p>
+  </section>
+  <section class="card auth-card" id="logoutCard" hidden>
+    <h2 id="logoutName"></h2>
+    <button class="btn btn-soft btn-big" id="logoutBtn">لاگ آؤٹ کریں</button>
+    <button class="btn btn-green btn-big" id="adminBtn" data-nav="admin" hidden>منتظم ڈیش بورڈ</button>
+  </section>
+</main>
+
+<!-- ADMIN SETUP -->
+<main id="view-adminsetup" class="view" hidden>
+  <section class="card auth-card">
+    <h2>پہلا منتظم کھاتہ</h2>
+    <p class="note">یہ صرف پہلی مرتبہ کام کرتا ہے۔</p>
+    <label>نام</label><input id="asName" type="text">
+    <label>موبائل نمبر</label><input id="asMobile" type="tel" inputmode="numeric" placeholder="03xxxxxxxxx">
+    <label>پاس ورڈ (کم از کم 8 حروف)</label><input id="asPass" type="password">
+    <button class="btn btn-gold btn-big" id="asBtn">منتظم کھاتہ بنائیں</button>
+    <div class="msg" id="asMsg"></div>
+  </section>
+</main>
+
+<!-- ADMIN -->
+<main id="view-admin" class="view" hidden>
+  <section class="card">
+    <h2>منتظم ڈیش بورڈ</h2>
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-num" id="adToday">0</div><div class="stat-label">آج کا کُل</div></div>
+      <div class="stat"><div class="stat-num" id="adMonth">0</div><div class="stat-label">اس مہینے کا کُل</div></div>
+      <div class="stat"><div class="stat-num" id="adTotal">0</div><div class="stat-label">مجموعی کُل</div></div>
+      <div class="stat"><div class="stat-num" id="adMembers">0</div><div class="stat-label">ممبرز</div></div>
+    </div>
+  </section>
+  <section class="card"><h3>ممبرز</h3><div id="adMembersList" class="list"></div></section>
+  <section class="card"><h3>حالیہ انٹریز (تصحیح / حذف)</h3><div id="adSubsList" class="list"></div></section>
+  <section class="card"><h3>تصحیح کی تاریخ</h3><div id="adCorrList" class="list"></div></section>
+  <section class="card">
+    <h3>ماہانہ رپورٹس</h3>
+    <div class="row-btns"><button class="btn btn-green" id="genReportBtn">اس مہینے کی رپورٹ بنائیں</button></div>
+    <div id="adReports" class="list"></div>
+  </section>
+  <section class="card">
+    <h3>ترتیبات</h3>
+    <label class="check-line"><input type="checkbox" id="setLeaderboard"> درجہ بندی سب کو نظر آئے</label>
+    <label>ظہر کے آغاز کا وقت (مثلاً 12:30)</label>
+    <input id="setZuhr" type="time" value="12:30">
+    <label>اسلامی تاریخ کی تبدیلی (چاند کے حساب سے)</label>
+    <select id="setHijriAdj">
+      <option value="-1">ایک دن پیچھے (−1)</option>
+      <option value="0">درست (0)</option>
+      <option value="1">ایک دن آگے (+1)</option>
+    </select>
+    <label>مرکز کا نام</label><input id="setMarkazName" type="text">
+    <label>مرکز کا تعارف</label><input id="setMarkazIntro" type="text">
+    <label>کلاس کے اوقات</label><input id="setMarkazTimings" type="text">
+    <label>ہفتہ وار چھٹی</label><input id="setMarkazHoliday" type="text">
+    <button class="btn btn-green" id="saveSettingsBtn">ترتیبات محفوظ کریں</button>
+    <div class="msg" id="settingsMsg"></div>
+  </section>
+  <section class="card">
+    <h3>اعلان شامل کریں</h3>
+    <input id="annText" type="text" placeholder="اعلان لکھیں">
+    <button class="btn btn-green" id="annAddBtn">اعلان شائع کریں</button>
+    <div id="adAnnList" class="list"></div>
+  </section>
+  <section class="card">
+    <h3>احادیث</h3>
+    <div id="adHadithList" class="list"></div>
+    <details class="editor"><summary>نئی حدیث شامل کریں</summary>
+      <label>عربی متن</label><input id="hArabic" type="text">
+      <label>اردو ترجمہ</label><input id="hUrdu" type="text">
+      <label>کتاب</label><input id="hBook" type="text">
+      <label>حوالہ</label><input id="hRef" type="text">
+      <label>مختصر تشریح</label><input id="hExp" type="text">
+      <button class="btn btn-green" id="hAddBtn">حدیث شامل کریں</button>
+    </details>
+  </section>
+  <section class="card">
+    <h3>خاص ایّام (عرس / یومِ وصال)</h3>
+    <div id="adSpecialList" class="list"></div>
+    <details class="editor"><summary>نیا خاص دن شامل کریں</summary>
+      <label>عنوان</label><input id="sTitle" type="text">
+      <label>ہستی کا نام</label><input id="sPerson" type="text">
+      <label>ہجری مہینہ (1–12)</label><input id="sMonth" type="number" min="1" max="12">
+      <label>دن سے</label><input id="sFrom" type="number" min="1" max="30">
+      <label>دن تک</label><input id="sTo" type="number" min="1" max="30">
+      <label>قسم (عرس/وصال/خاص دن)</label><input id="sKind" type="text">
+      <label>تعلیم / پیغام</label><input id="sTeaching" type="text">
+      <button class="btn btn-green" id="sAddBtn">خاص دن شامل کریں</button>
+    </details>
+  </section>
+  <section class="card">
+    <h3>گیلری / نعت لنکس</h3>
+    <div id="adMediaList" class="list"></div>
+    <details class="editor"><summary>نیا لنک شامل کریں</summary>
+      <label>قسم</label>
+      <select id="mKind"><option value="bayan">بیان</option><option value="naat">نعت</option></select>
+      <label>عنوان</label><input id="mTitle" type="text">
+      <label>شخصیت</label><input id="mPerson" type="text">
+      <label>موضوع</label><input id="mTopic" type="text">
+      <label>یوٹیوب لنک</label><input id="mUrl" type="url" placeholder="https://www.youtube.com/...">
+      <button class="btn btn-green" id="mAddBtn">لنک شامل کریں</button>
+    </details>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
