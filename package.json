@@ -1,0 +1,19 @@
+{
+  "name": "ek-qadam-neki-ki-tarf",
+  "version": "1.0.0",
+  "description": "ایک قدم نیکی کی طرف — Durood Shareef community platform (standalone deployable copy)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
