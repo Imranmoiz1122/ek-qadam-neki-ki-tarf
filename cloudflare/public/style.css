@@ -1,0 +1,140 @@
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  src: url('/fonts/NotoNastaliqUrdu-Regular.ttf') format('truetype');
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  src: url('/fonts/NotoNastaliqUrdu-Bold.ttf') format('truetype');
+  font-weight: 700; font-display: swap;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: #fdfaf2; color: #1f2937;
+  font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+  font-size: 19px; line-height: 2; padding-bottom: 24px;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: #065f46; color: #fff;
+  padding: 8px 12px; box-shadow: 0 2px 10px rgba(0,0,0,.18);
+}
+.brand { font-size: 24px; font-weight: 700; text-align: center; color: #fdf6d8; }
+#mainNav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
+.nav-btn {
+  font-family: inherit; font-size: 16.5px; line-height: 1.9; cursor: pointer;
+  background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px; padding: 2px 14px; min-height: 44px;
+}
+.nav-btn.active { background: #d4af37; color: #083326; border-color: #d4af37; font-weight: 700; }
+.view { max-width: 860px; margin: 0 auto; padding: 10px 12px; }
+.dateline {
+  text-align: center; font-size: 16.5px; color: #065f46; background: #eef7f1;
+  border-radius: 10px; padding: 2px 10px; margin-bottom: 8px; line-height: 1.9;
+}
+.bismillah-plate {
+  background: linear-gradient(135deg, #064e3b, #065f46); border: 2px solid #d4af37;
+  border-radius: 14px; text-align: center; padding: 6px 10px 12px; margin-bottom: 10px;
+}
+.bismillah { font-size: 30px; color: #f5d67b; font-weight: 700; line-height: 1.9; }
+.hero {
+  text-align: center; background: #0b3d2e; border-radius: 16px; overflow: hidden;
+  padding-bottom: 18px; margin-bottom: 12px; box-shadow: 0 4px 18px rgba(6,95,70,.25);
+}
+.hero-art { width: 100%; height: auto; display: block; }
+.hero-title { color: #fdf6d8; font-size: 34px; margin: 2px 10px 0; line-height: 1.8; }
+.hero-sub { color: #a7f3d0; margin: 0 10px 10px; font-size: 19px; }
+.card {
+  background: #fff; border: 1px solid #e7e2d0; border-radius: 16px;
+  padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+.card h2 { color: #065f46; font-size: 25px; margin: 0 0 8px; line-height: 1.8; }
+.card h3 { color: #065f46; font-size: 22px; margin: 0 0 8px; line-height: 1.8; }
+.btn {
+  font-family: inherit; cursor: pointer; border: none; border-radius: 12px;
+  font-size: 19px; line-height: 1.9; padding: 6px 22px; min-height: 52px; display: inline-block;
+}
+.btn-big { font-size: 22px; width: 100%; margin-top: 8px; min-height: 60px; }
+.btn-green { background: #059669; color: #fff; }
+.btn-gold { background: #d4af37; color: #083326; font-weight: 700; }
+.btn-soft { background: #eef7f1; color: #065f46; border: 1px solid #a7f3d0; }
+.btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.row-btns .btn { flex: 1; }
+.durood-strip { text-align: center; background: linear-gradient(180deg, #ffffff, #f2fbf6); border-color: #a7f3d0; }
+.big-count { font-size: 52px; font-weight: 700; color: #065f46; line-height: 1.4; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat { background: #f2fbf6; border: 1px solid #d1fae5; border-radius: 12px; text-align: center; padding: 8px 4px; }
+.stat-num { font-size: 34px; font-weight: 700; color: #065f46; line-height: 1.5; }
+.stat-label { font-size: 16.5px; color: #374151; line-height: 1.8; }
+.countdown {
+  background: #fdf6d8; border: 1px solid #d4af37; color: #7c5e10; border-radius: 12px;
+  text-align: center; font-size: 20px; font-weight: 700; padding: 4px 10px; margin-bottom: 10px; line-height: 1.9;
+}
+.prayer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.prayer-row {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fdfaf2; border: 1px solid #e7e2d0; border-radius: 12px; padding: 4px 14px;
+}
+.prayer-row .pname { font-size: 20px; color: #065f46; font-weight: 700; }
+.prayer-row .ptime { font-size: 20px; direction: ltr; unicode-bidi: embed; }
+.prayer-row.current { background: #065f46; border-color: #d4af37; }
+.prayer-row.current .pname, .prayer-row.current .ptime { color: #fdf6d8; }
+.prayer-row .now-tag { font-size: 13.5px; background: #d4af37; color: #083326; border-radius: 999px; padding: 0 10px; line-height: 1.8; }
+.special-banner {
+  background: linear-gradient(135deg, #fdf6d8, #fff8e1); border: 2px solid #d4af37;
+  border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+}
+.special-banner h2 { color: #7c5e10; font-size: 23px; margin: 0 0 4px; line-height: 1.8; }
+.special-banner .teach { color: #374151; }
+.upcoming-line { text-align: center; color: #065f46; font-size: 16.5px; margin-bottom: 12px; }
+.announce { background: #eef7f1; border: 1px solid #a7f3d0; border-radius: 12px; padding: 6px 14px; margin-bottom: 8px; }
+.hadith-card .arabic {
+  font-size: 24px; line-height: 2.2; color: #083326; background: #fdfaf2;
+  border-radius: 12px; padding: 10px 14px; text-align: center; border: 1px solid #e7e2d0;
+}
+.hadith-card .ref { color: #065f46; font-weight: 700; }
+.leader { font-size: 20px; padding-inline-start: 28px; }
+.leader li { margin-bottom: 2px; }
+.leader .lcount { color: #065f46; font-weight: 700; }
+.media-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .media-grid { grid-template-columns: 1fr 1fr; } .prayer-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.media-card {
+  display: block; text-decoration: none; color: inherit; background: #fdfaf2;
+  border: 1px solid #e7e2d0; border-radius: 14px; padding: 12px 14px;
+}
+.media-card .m-person { color: #065f46; font-weight: 700; font-size: 20px; line-height: 1.8; }
+.media-card .m-title { font-size: 17px; color: #374151; line-height: 1.8; }
+.media-card .m-watch { color: #b45309; font-size: 16.5px; }
+.markaz { background: #f8f6ee; }
+.markaz h3 { font-size: 21px; }
+.note { color: #6b7280; font-size: 16.5px; }
+.who { font-size: 21px; color: #065f46; font-weight: 700; }
+.today-line { color: #6b7280; }
+label { display: block; margin-top: 10px; color: #065f46; font-weight: 700; font-size: 18px; }
+.big-label { font-size: 21px; text-align: center; }
+input, select {
+  font-family: inherit; font-size: 20px; line-height: 1.8; width: 100%;
+  border: 2px solid #a7f3d0; border-radius: 12px; padding: 6px 14px; margin-top: 2px; background: #fff;
+}
+input:focus, select:focus { outline: 2px solid #059669; border-color: #059669; }
+#duroodCount { font-size: 34px; text-align: center; font-weight: 700; }
+.msg { margin-top: 10px; font-size: 19px; min-height: 30px; }
+.msg.ok { color: #065f46; font-weight: 700; }
+.msg.err { color: #b91c1c; }
+.confirm-box { background: #fdf6d8; border: 1px solid #d4af37; border-radius: 12px; padding: 10px 14px; margin-top: 10px; }
+.switch-line a, a { color: #065f46; }
+.list .row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border-bottom: 1px solid #f0ead6; padding: 6px 2px; flex-wrap: wrap;
+}
+.list .row .acts { display: flex; gap: 6px; }
+.list .row .acts .btn { min-height: 44px; font-size: 16.5px; padding: 2px 14px; }
+.check-line { display: flex; align-items: center; gap: 10px; font-weight: 400; }
+.check-line input { width: 26px; height: 26px; }
+.editor { margin-top: 12px; background: #fdfaf2; border-radius: 12px; padding: 8px 12px; }
+.editor summary { cursor: pointer; color: #065f46; font-weight: 700; font-size: 19px; }
+.foot { text-align: center; color: #6b7280; font-size: 15.5px; margin-top: 8px; }
+.admin-setup-link { text-align: center; }
+.submit-card { text-align: center; }
+.auth-card { max-width: 520px; margin: 0 auto; }
