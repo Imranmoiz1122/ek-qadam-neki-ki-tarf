@@ -1,0 +1,16 @@
+{
+  "name": "ek-qadam-neki-ki-tarf-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ایک قدم نیکی کی طرف — Cloudflare Workers + D1 port of the Durood Shareef community platform",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/test.mjs",
+    "schema": "node scripts/generate-schema.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

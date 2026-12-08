@@ -1,0 +1,25 @@
+# ایک قدم نیکی کی طرف — Cloudflare Workers + D1 configuration
+name = "ek-qadam-neki-ki-tarf"
+main = "src/worker.js"
+compatibility_date = "2025-10-01"
+
+# Static frontend (the exact public/ folder of the original site) is served by
+# Workers static assets. Requests that do not match a file fall through to the
+# Worker, which is how /api/* reaches src/worker.js.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# D1 database (persistent, SQLite-compatible — the members' Durood records live here).
+# BEFORE DEPLOYING: create the database (dashboard: Storage & Databases → D1 → Create,
+# name it "ek-qadam-db") and paste its real database_id below in place of the placeholder.
+[[d1_databases]]
+binding = "DB"
+database_name = "ek-qadam-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# Optional admin bootstrap (same as the original's env bootstrap):
+# set these as secrets after the first deploy and that mobile becomes the admin —
+#   npx wrangler secret put ADMIN_MOBILE
+#   npx wrangler secret put ADMIN_PASSWORD
+# (Or simply use the first-run «منتظم کا پہلا کھاتہ بنائیں» setup on the homepage.)
